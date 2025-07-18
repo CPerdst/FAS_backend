@@ -57,23 +57,24 @@ spring:
 
 logging:
   level:
-    # Gateway 核心日志
-    org.springframework.cloud.gateway: DEBUG
-    org.springframework.cloud.gateway.route.RouteDefinitionLocator: DEBUG
-    org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator: DEBUG
-    org.springframework.cloud.gateway.filter: DEBUG
-    org.springframework.cloud.gateway.handler.RoutePredicateHandlerMapping: DEBUG
-
-    # 网络请求日志
-    org.springframework.web.reactive.function.client.ExchangeFunctions: DEBUG
-    org.springframework.cloud.gateway.support.RouteMetadataUtils: DEBUG
-
-    # 负载均衡日志
-    org.springframework.cloud.loadbalancer: DEBUG
-
-    # Netty 网络日志（可选，会很详细）
-    reactor.netty: DEBUG
-    reactor.netty.http.client: DEBUG
+    root: info
+  # Gateway 核心日志
+#    org.springframework.cloud.gateway: DEBUG
+#    org.springframework.cloud.gateway.route.RouteDefinitionLocator: DEBUG
+#    org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator: DEBUG
+#    org.springframework.cloud.gateway.filter: DEBUG
+#    org.springframework.cloud.gateway.handler.RoutePredicateHandlerMapping: DEBUG
+#
+#    # 网络请求日志
+#    org.springframework.web.reactive.function.client.ExchangeFunctions: DEBUG
+#    org.springframework.cloud.gateway.support.RouteMetadataUtils: DEBUG
+#
+#    # 负载均衡日志
+#    org.springframework.cloud.loadbalancer: DEBUG
+#
+#    # Netty 网络日志（可选，会很详细）
+#    reactor.netty: DEBUG
+#    reactor.netty.http.client: DEBUG
 
 
 properties:
