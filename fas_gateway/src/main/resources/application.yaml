@@ -42,8 +42,8 @@ spring:
             - Path=/baidu/**
           filters:
             - StripPrefix=1
-        - id: user-service-route
-          uri: lb://user-service
+        - id: fas-merge-service-route
+          uri: lb://fas-merge-service
           predicates:
             - Path=/user-api/**
           filters:
@@ -53,7 +53,6 @@ spring:
         locator:
           enabled: true
           lower-case-service-id: true
-
 
 logging:
   level:

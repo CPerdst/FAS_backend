@@ -37,7 +37,7 @@ spring:
       max-request-size: 50MB
       max-file-size: 20MB
   application:
-    name: user-service
+    name: fas-merge-service
 
 clamav:
   host: "@clamav.host@"
