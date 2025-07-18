@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.l1Akr.pojo.dao.mapper.UserMapper">
-    <insert id="insertByUserBasePo" useGeneratedKeys="true" keyProperty="id" parameterType="com.l1Akr.pojo.po.UserBasePO">
+<mapper namespace="com.l1Akr.user.pojo.dao.mapper.UserMapper">
+    <insert id="insertByUserBasePo" useGeneratedKeys="true" keyProperty="id" parameterType="com.l1Akr.user.pojo.po.UserBasePO">
         INSERT INTO user_base (id, username, password, sex, avatar, telephone, deletable, create_time, update_time)
         VALUES (#{id}, #{username}, #{password}, #{sex}, #{avatar}, #{telephone}, #{deletable}, #{createTime}, #{updateTime})
     </insert>
 
-    <select id="findByUserBasePo" resultType="com.l1Akr.pojo.po.UserBasePO">
+    <select id="findByUserBasePo" resultType="com.l1Akr.user.pojo.po.UserBasePO">
         select * from user_base
         <where>
             <if test="id != null">and id = #{id}</if>
@@ -80,7 +80,7 @@
         SELECT COUNT(*) FROM user_base
     </select>
     
-    <select id="findAllUsers" resultType="com.l1Akr.pojo.po.UserBasePO">
+    <select id="findAllUsers" resultType="com.l1Akr.user.pojo.po.UserBasePO">
         SELECT * FROM user_base
     </select>
     
@@ -88,7 +88,7 @@
         DELETE FROM user_base WHERE id = #{id} AND deletable = true
     </delete>
     
-    <select id="selectLineUserHistory" resultType="com.l1Akr.pojo.dto.UserLineHistoryDTO">
+    <select id="selectLineUserHistory" resultType="com.l1Akr.user.pojo.dto.UserLineHistoryDTO">
         WITH date_series AS (
             SELECT CURDATE() - INTERVAL (a.a + (10 * b.a)) DAY AS date
             FROM (SELECT 0 AS a UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8 UNION SELECT 9) AS a

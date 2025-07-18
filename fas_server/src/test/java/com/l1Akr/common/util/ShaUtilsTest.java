@@ -1,5 +1,6 @@
 package com.l1Akr.common.util;
 
+import com.l1Akr.user.common.util.ShaUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import java.io.File;

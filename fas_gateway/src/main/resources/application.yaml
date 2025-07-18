@@ -1,0 +1,6 @@
+server:
+  port: 8150
+
+spring:
+  application:
+    name: fas_gateway

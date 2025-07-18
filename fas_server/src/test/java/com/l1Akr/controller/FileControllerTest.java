@@ -1,7 +1,8 @@
 package com.l1Akr.controller;
 
-import com.l1Akr.service.FileService;
-import com.l1Akr.service.UserService;
+import com.l1Akr.user.controller.FileController;
+import com.l1Akr.user.service.FileService;
+import com.l1Akr.user.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
