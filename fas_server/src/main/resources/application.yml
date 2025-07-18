@@ -7,6 +7,17 @@ spring:
   devtools:
     restart:
       enabled: true
+  config:
+    import:
+      - "optional:nacos:user-config"
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 172.18.136.96:8848
+        namespace: 24836ecc-2ea6-450a-ba00-fbcce76ecedb
+        group: fas_group
+        username: nacos
+        password: nacos
   datasource:
     url: "@datasource.mysql.url@"
     username: "@datasource.mysql.username@"
@@ -25,6 +36,8 @@ spring:
     multipart:
       max-request-size: 50MB
       max-file-size: 20MB
+  application:
+    name: user-service
 
 clamav:
   host: "@clamav.host@"
@@ -55,12 +68,13 @@ aliyun:
 
 springdoc:
   api-docs:
-    enabled: true
+    enabled: false
     path: /v3/api-docs
   swagger-ui:
     path: /swagger-ui.html
     tags-sorter: alpha
     operations-sorter: alpha
+    enabled: false
   default-consumes-media-type: application/json
   default-produces-media-type: application/json
 #  group-configs:

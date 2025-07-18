@@ -9,7 +9,7 @@ import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Component;
 
 @RefreshScope
-@Component
+@Component("MyGatewayProperties")
 @ConfigurationProperties(prefix = "metadata")
 @AllArgsConstructor
 @Data

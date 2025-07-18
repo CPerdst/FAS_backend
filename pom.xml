@@ -10,6 +10,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring-boot.server.version>3.4.3</spring-boot.server.version>
         <spring-boot.gateway.version>3.3.12</spring-boot.gateway.version>
+        <spring-cloud-alibaba.version>2023.0.3.3</spring-cloud-alibaba.version>
     </properties>
 
     <groupId>com.l1Akr</groupId>

@@ -1,5 +1,6 @@
 server:
   port: 8150
+  address: 0.0.0.0
 
 spring:
   application:
@@ -24,7 +25,55 @@ spring:
         username: ${properties.username}
         password: ${properties.password}
         server-addr: ${properties.server-addr}
+    gateway:
+      httpclient:
+        pool:
+          type: fixed
+          max-connections: 2000 # 提高最大连接数
+          acquire-timeout: 5000 # 等待连接池超时时间
+        connect-timeout: 5000 # 连接超时时间(ms)
+        response-timeout: 10s # 响应超时时间
+        ssl:
+          use-insecure-trust-manager: true
+      routes:
+        - id: baidu-route
+          uri: http://www.baidu.com
+          predicates:
+            - Path=/baidu/**
+          filters:
+            - StripPrefix=1
+        - id: user-service-route
+          uri: lb://user-service
+          predicates:
+            - Path=/user-api/**
+          filters:
+            - StripPrefix=1
+      # 启用路由发现
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
 
+
+logging:
+  level:
+    # Gateway 核心日志
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.gateway.route.RouteDefinitionLocator: DEBUG
+    org.springframework.cloud.gateway.route.RouteDefinitionRouteLocator: DEBUG
+    org.springframework.cloud.gateway.filter: DEBUG
+    org.springframework.cloud.gateway.handler.RoutePredicateHandlerMapping: DEBUG
+
+    # 网络请求日志
+    org.springframework.web.reactive.function.client.ExchangeFunctions: DEBUG
+    org.springframework.cloud.gateway.support.RouteMetadataUtils: DEBUG
+
+    # 负载均衡日志
+    org.springframework.cloud.loadbalancer: DEBUG
+
+    # Netty 网络日志（可选，会很详细）
+    reactor.netty: DEBUG
+    reactor.netty.http.client: DEBUG
 
 
 properties:
