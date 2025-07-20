@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.l1Akr.user.pojo.dao.mapper.RoleMapper">
-    <select id="findById" resultType="com.l1Akr.user.pojo.po.RolePO">
+<mapper namespace="com.l1Akr.merge.pojo.dao.mapper.RoleMapper">
+    <select id="findById" resultType="com.l1Akr.merge.pojo.po.RolePO">
         SELECT * FROM role WHERE id = #{id}
     </select>
     
-    <select id="findAll" resultType="com.l1Akr.user.pojo.po.RolePO">
+    <select id="findAll" resultType="com.l1Akr.merge.pojo.po.RolePO">
         SELECT * FROM role
     </select>
     
-    <insert id="insert" parameterType="com.l1Akr.user.pojo.po.RolePO">
+    <insert id="insert" parameterType="com.l1Akr.merge.pojo.po.RolePO">
         INSERT INTO role(name, description, deletable) 
         VALUES(#{name}, #{description}, #{deletable})
     </insert>
 
-    <insert id="insertByRolePO" parameterType="com.l1Akr.user.pojo.po.RolePO">
+    <insert id="insertByRolePO" parameterType="com.l1Akr.merge.pojo.po.RolePO">
         INSERT INTO role(name, description, deletable, create_time, update_time)
         VALUES(#{name}, #{description}, #{deletable}, #{createTime}, #{updateTime})
     </insert>
     
-    <update id="update" parameterType="com.l1Akr.user.pojo.po.RolePO">
+    <update id="update" parameterType="com.l1Akr.merge.pojo.po.RolePO">
         UPDATE role 
         <set>
             <if test="name != null">
@@ -41,7 +41,7 @@
         WHERE id = #{id} AND deletable = true
     </update>
 
-    <update id="updateByRolePO" parameterType="com.l1Akr.user.pojo.po.RolePO">
+    <update id="updateByRolePO" parameterType="com.l1Akr.merge.pojo.po.RolePO">
         UPDATE role 
         <set>
             <if test="name != null">
@@ -67,17 +67,17 @@
         DELETE FROM role WHERE id = #{id} AND deletable = true
     </delete>
     
-    <select id="findByUserId" resultType="com.l1Akr.user.pojo.po.RolePO">
+    <select id="findByUserId" resultType="com.l1Akr.merge.pojo.po.RolePO">
         SELECT r.* FROM role r 
         JOIN user_role ur ON r.id = ur.role_id 
         WHERE ur.user_id = #{userId}
     </select>
     
-    <select id="findAllRoles" resultType="com.l1Akr.user.pojo.po.RolePO">
+    <select id="findAllRoles" resultType="com.l1Akr.merge.pojo.po.RolePO">
         SELECT * FROM role
     </select>
     
-    <select id="findByRolePO" resultType="com.l1Akr.user.pojo.po.RolePO" parameterType="com.l1Akr.user.pojo.po.RolePO">
+    <select id="findByRolePO" resultType="com.l1Akr.merge.pojo.po.RolePO" parameterType="com.l1Akr.merge.pojo.po.RolePO">
         SELECT * FROM role
         <where>
             <if test="name != null">

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.l1Akr.user.pojo.dao.mapper.SampleMapper">
+<mapper namespace="com.l1Akr.merge.pojo.dao.mapper.SampleMapper">
     <select id="selectSampleTotalCount" resultType="int">
         SELECT COUNT(*) FROM sample_base
     </select>
@@ -9,7 +9,7 @@
         SELECT COUNT(*) FROM sample_base where sample_base.pdf_path is not null;
     </select>
     
-    <select id="selectAllSamplesWithUserInfo" resultType="com.l1Akr.user.pojo.dto.SampleUserDTO">
+    <select id="selectAllSamplesWithUserInfo" resultType="com.l1Akr.merge.pojo.dto.SampleUserDTO">
         SELECT 
             s.id, s.filename, s.file_ext as fileExt, s.file_size as fileSize, 
             s.file_md5 as fileMd5, s.file_type as fileType, s.file_desc as fileDesc,
@@ -22,7 +22,7 @@
         ORDER BY s.create_time DESC
     </select>
     
-    <select id="selectSampleDetailById" resultType="com.l1Akr.user.pojo.dto.SampleUserDTO">
+    <select id="selectSampleDetailById" resultType="com.l1Akr.merge.pojo.dto.SampleUserDTO">
         SELECT 
             s.id, s.filename, s.file_ext as fileExt, s.file_size as fileSize, 
             s.file_md5 as fileMd5, s.file_type as fileType, s.file_desc as fileDesc,
@@ -39,7 +39,7 @@
         DELETE FROM sample_base WHERE id = #{id}
     </delete>
     
-    <select id="selectSampleById" parameterType="java.lang.Integer" resultType="com.l1Akr.user.pojo.po.SampleBasePO">
+    <select id="selectSampleById" parameterType="java.lang.Integer" resultType="com.l1Akr.merge.pojo.po.SampleBasePO">
         SELECT * FROM sample_base WHERE id = #{id}
     </select>
 </mapper>
