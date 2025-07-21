@@ -1,5 +1,5 @@
 server:
-  port: 8000  # 应用程序的端口号
+  port: 8151  # 应用程序的端口号
   tomcat:
     max-swallow-size: 20MB
 

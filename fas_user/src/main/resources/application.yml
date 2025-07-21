@@ -1,11 +1,11 @@
 server:
-  port: 8080
+  port: 8152
 
 spring:
   application:
     name: fas_user
   config:
-    import: "optional:nacos:fas_user_config"
+    import: "optional:nacos:fas-user-config"
   cloud:
     nacos:
       config:
@@ -23,6 +23,26 @@ spring:
         username: ${properties.username}
         password: ${properties.password}
         server-addr: ${properties.server-addr}
+  datasource:
+    url: "@datasource.mysql.url@"
+    password: "@datasource.mysql.password@"
+    username: "@datasource.mysql.username@"
+    hikari:
+      minimum-idle: 3
+      maximum-pool-size: 10
+      auto-commit: true
+      idle-timeout: 30000 # 空闲超时时间-30秒
+      pool-name: FasUserHikari
+      max-lifetime: 1800000 # 最大生命周期时长-30分钟
+      connection-timeout: 30000 # 链接超时-30秒
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.l1akr.fas_user.pojo
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true
+    lazy-loading-enabled: true
 
 properties:
   server-addr: 172.18.136.96:8848
