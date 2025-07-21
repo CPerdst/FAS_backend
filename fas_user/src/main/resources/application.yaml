@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: fas_user
+  config:
+    import: "optional:nacos:fas_user_config"
+  cloud:
+    nacos:
+      config:
+        namespace: ${properties.namespace-uuid}
+        group: ${properties.group}
+        username: ${properties.username}
+        password: ${properties.password}
+        server-addr: ${properties.server-addr}
+        file-extension: yaml
+        import-check:
+          enabled: true
+      discovery:
+        namespace: ${properties.namespace-uuid}
+        group: ${properties.group}
+        username: ${properties.username}
+        password: ${properties.password}
+        server-addr: ${properties.server-addr}
+
+properties:
+  server-addr: 172.18.136.96:8848
+  namespace-uuid: 24836ecc-2ea6-450a-ba00-fbcce76ecedb
+  group: fas_group
+  username: nacos
+  password: nacos
