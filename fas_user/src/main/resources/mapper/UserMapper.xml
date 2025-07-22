@@ -26,37 +26,35 @@
         </where>
     </select>
 
-    <update id="updateUserByUserPO"
-            parameterType="com.l1akr.fas_common.pojo.po.UserPO"
-            keyProperty="id">
+    <update id="updateUserByUserPO">
         UPDATE user_base
         <set>
-            <if test="username != null">
-                username = #{username},
+            <if test="userPO.username != null">
+                username = #{userPO.username},
             </if>
-            <if test="password != null">
-                password = #{password},
+            <if test="userPO.password != null">
+                password = #{userPO.password},
             </if>
-            <if test="sex != null">
-                sex = #{sex},
+            <if test="userPO.sex != null">
+                sex = #{userPO.sex},
             </if>
-            <if test="avatar != null">
-                avatar = #{avatar},
+            <if test="userPO.avatar != null">
+                avatar = #{userPO.avatar},
             </if>
-            <if test="telephone != null">
-                telephone = #{telephone},
+            <if test="userPO.telephone != null">
+                telephone = #{userPO.telephone},
             </if>
-            <if test="deletable != null">
-                deletable = #{deletable},
+            <if test="userPO.deletable != null">
+                deletable = #{userPO.deletable},
             </if>
-            <if test="createTime != null">
-                create_time = #{createTime},
+            <if test="userPO.createTime != null">
+                create_time = #{userPO.createTime},
             </if>
-            <if test="updateTime != null">
-                update_time = #{updateTime},
+            <if test="userPO.updateTime != null">
+                update_time = #{userPO.updateTime},
             </if>
         </set>
-        WHERE telephone = #{telephone}
+        WHERE telephone = #{telephone} AND deletable = true
     </update>
 
     <delete id="deleteUserByUserPO"

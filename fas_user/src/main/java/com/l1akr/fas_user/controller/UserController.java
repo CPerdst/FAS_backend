@@ -4,6 +4,7 @@ import com.l1akr.fas_common.Result;
 import com.l1akr.fas_common.pojo.po.UserPO;
 import com.l1akr.fas_common.pojo.vo.UserAddVO;
 import com.l1akr.fas_user.annotation.Logging;
+import com.l1akr.fas_user.pojo.vo.UserToUpdateDataVO;
 import com.l1akr.fas_user.pojo.vo.UserUpdateVO;
 import com.l1akr.fas_user.properties.FasUserProperties;
 import com.l1akr.fas_user.service.UserService;
@@ -35,7 +36,7 @@ public class UserController {
     @Logging(message = HEALTH_PATH)
     @Operation(summary = "心跳")
     public Result<String> health() {
-        return Result.success(fasUserProperties.getHealthBeat() + " asdasd");
+        return Result.success(fasUserProperties.getHealthBeat());
     }
 
     @GetMapping(GET_USER_PATH)
@@ -54,7 +55,7 @@ public class UserController {
         return Result.success(userService.getUserInfo(userPO));
     }
 
-    @GetMapping(ADD_USER_PATH)
+    @PostMapping(ADD_USER_PATH)
     @Logging(message = ADD_USER_PATH)
     @Operation(summary = "根据UserAddVO添加新用户")
     public Result<String> addUser(@RequestBody UserAddVO userVO) {
@@ -77,18 +78,22 @@ public class UserController {
     /**
      * 只能修改用户名、密码、性别信息
      */
-    @GetMapping(UPDATE_USER_PATH)
+    @PostMapping(UPDATE_USER_PATH)
     @Logging(message = UPDATE_USER_PATH)
     @Operation(summary = "根据用户电话更新用户")
     public Result<String> updateUser(
             @RequestBody UserUpdateVO userUpdateVO
     ) {
         String telephone = userUpdateVO.getTelephone();
-        UserPO userPO = userUpdateVO.getUserPO();
+        UserToUpdateDataVO userToUpdateDataVO = userUpdateVO.getUserToUpdateDataVO();
         if (!StringUtils.hasText(telephone)) {
             throw new IllegalArgumentException("请提供用户手机号码");
         }
-        if (userPO == null)  return Result.success("更新成功");
+        if (userToUpdateDataVO == null)  return Result.success("更新成功");
+
+        UserPO userPO = new UserPO();
+        BeanUtils.copyProperties(userToUpdateDataVO, userPO);
+
         userService.updateUser(telephone, userPO);
         return Result.success("更新成功");
     }
@@ -96,7 +101,7 @@ public class UserController {
     @GetMapping(DELETE_USER_PATH)
     @Logging(message = DELETE_USER_PATH)
     @Operation(summary = "根据用户手机号删除用户")
-    public Result<String> deleteUserByUserTelephone(@RequestParam(required = false) String telephone) {
+    public Result<String> deleteUserByUserTelephone(@RequestParam(value="telephone", required = false) String telephone) {
         if (telephone == null) return Result.error("请指定用户手机号");
         UserPO toDelete = new UserPO();
         toDelete.telephone = telephone;

@@ -39,7 +39,7 @@ spring:
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: com.l1akr.fas_user.pojo
+  type-aliases-package: com.l1akr.fas_user.pojo.dao
   configuration:
     map-underscore-to-camel-case: true
     cache-enabled: true
@@ -56,21 +56,21 @@ logging:
   level:
     root: info
 
-arthas:
-  http-port: 8653
-  telnet-port: 3568
-  app-name: fas-user
-  tunnel-server: ws://192.168.163.1:7777/ws
+#arthas:
+#  http-port: 8653
+#  telnet-port: 3568
+#  app-name: fas-user
+#  tunnel-server: ws://192.168.163.1:7777/ws
 
-springdoc:
-  swagger-ui:
-    enabled: true
-    path: /swagger-ui.html
-  api-docs:
-    enabled: true
-    path: /v3/api-docs
-
-knife4j:
-  enable: true
-  production: false
+#springdoc:
+#  swagger-ui:
+#    enabled: true
+#    path: /swagger-ui.html
+#  api-docs:
+#    enabled: true
+#    path: /v3/api-docs
+#
+#knife4j:
+#  enable: true
+#  production: false
 

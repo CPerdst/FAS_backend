@@ -56,10 +56,13 @@ public class UserService {
         updateUserPO.setPassword(shaUtil.SHA256(userPO.getPassword()));
         updateUserPO.setSex(userPO.getSex());
 
-        userDAO.updateUserByUserPO(updateUserPO);
+        userDAO.updateUserByUserPO(telephone, updateUserPO);
     }
 
     public void deleteUser(UserPO userPO) {
+        if (getUserInfo(userPO) == null) {
+            throw new RuntimeException(String.format("未找到手机号码为%s的用户", userPO.getTelephone()));
+        }
         userDAO.deleteUserByUserPO(userPO);
     }
 
