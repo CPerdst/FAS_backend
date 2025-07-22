@@ -17,4 +17,6 @@ public class FasUserProperties {
 
     private String healthBeat;
 
+    private Boolean loggingEnabled;
+
 }

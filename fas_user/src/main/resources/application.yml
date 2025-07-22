@@ -1,5 +1,6 @@
 server:
   port: 8152
+  address: 0.0.0.0
 
 spring:
   application:
@@ -50,3 +51,26 @@ properties:
   group: fas_group
   username: nacos
   password: nacos
+
+logging:
+  level:
+    root: info
+
+arthas:
+  http-port: 8653
+  telnet-port: 3568
+  app-name: fas-user
+  tunnel-server: ws://192.168.163.1:7777/ws
+
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+
+knife4j:
+  enable: true
+  production: false
+

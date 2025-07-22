@@ -22,6 +22,8 @@
     <modules>
         <module>fas_server</module>
         <module>fas_gateway</module>
+        <module>fas_common</module>
+        <module>fas_user</module>
     </modules>
 
     <dependencyManagement>

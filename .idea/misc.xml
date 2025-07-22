@@ -12,6 +12,7 @@
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/fas_gateway/pom.xml" />
         <option value="$PROJECT_DIR$/fas_user/pom.xml" />
+        <option value="$PROJECT_DIR$/fas_common/pom.xml" />
       </list>
     </option>
   </component>

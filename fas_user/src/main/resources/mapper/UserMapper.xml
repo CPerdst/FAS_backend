@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.l1akr.fas_user.pojo.dao.UserDAO">
+    <insert id="insertUserByUserPO"
+            useGeneratedKeys="true"
+            keyProperty="id"
+            parameterType="com.l1akr.fas_common.pojo.po.UserPO">
+        INSERT INTO user_base (id, username, password, sex, avatar, telephone, deletable, create_time, update_time)
+        VALUES (#{id}, #{username}, #{password}, #{sex}, #{avatar}, #{telephone}, #{deletable}, #{createTime}, #{updateTime})
+    </insert>
+
+    <select id="getUserByUserPO"
+            parameterType="com.l1akr.fas_common.pojo.po.UserPO"
+            resultType="com.l1akr.fas_common.pojo.po.UserPO">
+        SELECT * FROM user_base
+        <where>
+            <if test="id != null">and id = #{id}</if>
+            <if test="username != null">and username = #{username}</if>
+            <if test="password != null">and password = #{password}</if>
+            <if test="sex != null">and sex = #{sex}</if>
+            <if test="telephone != null">and telephone = #{telephone}</if>
+            <if test="deletable != null">and deletable = #{deletable}</if>
+            <if test="createTime != null">and create_time =#{createTime}</if>
+            <if test="updateTime != null">and update_time =#{updateTime}</if>
+        </where>
+    </select>
+
+    <update id="updateUserByUserPO"
+            parameterType="com.l1akr.fas_common.pojo.po.UserPO"
+            keyProperty="id">
+        UPDATE user_base
+        <set>
+            <if test="username != null">
+                username = #{username},
+            </if>
+            <if test="password != null">
+                password = #{password},
+            </if>
+            <if test="sex != null">
+                sex = #{sex},
+            </if>
+            <if test="avatar != null">
+                avatar = #{avatar},
+            </if>
+            <if test="telephone != null">
+                telephone = #{telephone},
+            </if>
+            <if test="deletable != null">
+                deletable = #{deletable},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+        </set>
+        WHERE telephone = #{telephone}
+    </update>
+
+    <delete id="deleteUserByUserPO"
+            parameterType="com.l1akr.fas_common.pojo.po.UserPO">
+        DELETE FROM user_base
+        <where>
+            <if test="id != null">and id = #{id}</if>
+            <if test="username != null">and username = #{username}</if>
+            <if test="password != null">and password = #{password}</if>
+            <if test="sex != null">and sex = #{sex}</if>
+            <if test="telephone != null">and telephone = #{telephone}</if>
+            <if test="deletable != null">and deletable = #{deletable}</if>
+            <if test="createTime != null">and create_time =#{createTime}</if>
+            <if test="updateTime != null">and update_time =#{updateTime}</if>
+        </where>
+    </delete>
+</mapper>
