@@ -4,7 +4,7 @@ server:
 
 spring:
   application:
-    name: fas_user
+    name: fas-user-service
   config:
     import: "optional:nacos:fas-user-config"
   cloud:
@@ -46,11 +46,11 @@ mybatis:
     lazy-loading-enabled: true
 
 properties:
-  server-addr: 172.18.136.96:8848
-  namespace-uuid: 24836ecc-2ea6-450a-ba00-fbcce76ecedb
-  group: fas_group
-  username: nacos
-  password: nacos
+  server-addr: "@nacos.addr@"
+  namespace-uuid: "@nacos.namespace@"
+  group: "@nacos.group@"
+  username: "@nacos.username@"
+  password: "@nacos.password@"
 
 logging:
   level:

@@ -4,7 +4,7 @@ server:
 
 spring:
   application:
-    name: fas_gateway
+    name: fas-gateway
   config:
     import:
       - "optional:nacos:gateway"
@@ -48,6 +48,10 @@ spring:
             - Path=/user-api/**
           filters:
             - StripPrefix=1
+        - id: fas-user-service-route
+          uri: lb://fas-user-service
+          predicates:
+            - Path=/user/**
       # 启用路由发现
       discovery:
         locator:
