@@ -61,6 +61,8 @@ properties:
   data-source-url: "@datasource.mysql.url@"
   data-source-password: "@datasource.mysql.password@"
   data-source-username: "@datasource.mysql.username@"
+  alibaba-access-key-id: "@alibaba.access-key.id@"
+  alibaba-access-key-secret: "@alibaba.access-key.secret@"
 
 logging:
   level:

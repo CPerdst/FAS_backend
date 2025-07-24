@@ -42,3 +42,5 @@ build/
 app.log
 
 *.gz
+
+rebel.xml

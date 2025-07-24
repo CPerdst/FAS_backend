@@ -20,6 +20,8 @@
         <datasource.mysql.url>@env.MYSQL_URL@</datasource.mysql.url>
         <datasource.mysql.username>@env.MYSQL_USERNAME@</datasource.mysql.username>
         <datasource.mysql.password>@env.MYSQL_PASSWORD@</datasource.mysql.password>
+        <alibaba.access-key.id>@env.ALIBABA_CLOUD_ACCESS_KEY_ID@</alibaba.access-key.id>
+        <alibaba.access-key.secret>${env.ALIBABA_CLOUD_ACCESS_KEY_SECRET}</alibaba.access-key.secret>
     </properties>
 
     <profiles>
@@ -112,7 +114,6 @@
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-loadbalancer</artifactId>
         </dependency>
-
 
         <dependency>
             <groupId>com.l1Akr</groupId>

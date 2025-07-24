@@ -1,0 +1,2 @@
+// user.proto
+syntax = "proto3";
