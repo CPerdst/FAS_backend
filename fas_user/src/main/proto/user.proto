@@ -1,0 +1,27 @@
+// user.proto
+syntax = "proto3";
+
+package fas.user;
+
+// 定义 User 查询请求
+message GetUserByTelephoneRequest {
+  string telephone = 1;
+}
+
+// 定义 User 数据
+message UserDTO {
+  string id = 1;
+  string username = 2;
+  string telephone = 3;
+  string password = 4;
+}
+
+// 返回类型
+message GetUserByTelephoneResponse {
+  UserDTO user = 1;
+}
+
+// 定义服务
+service UserService {
+  rpc GetUserByTelephone (GetUserByTelephoneRequest) returns (GetUserByTelephoneResponse);
+}

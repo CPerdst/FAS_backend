@@ -1,0 +1,67 @@
+server:
+  port: 8153
+
+spring:
+  application:
+    name: fas-auth-service
+  cloud:
+    nacos:
+      config:
+        namespace: ${properties.namespace-uuid}
+        group: ${properties.group}
+        username: ${properties.username}
+        password: ${properties.password}
+        server-addr: ${properties.server-addr}
+        file-extension: yaml
+        import-check:
+          enabled: true
+      discovery:
+        namespace: ${properties.namespace-uuid}
+        group: ${properties.group}
+        username: ${properties.username}
+        password: ${properties.password}
+        server-addr: ${properties.server-addr}
+  datasource:
+    url: ${properties.data-source-url}
+    password: ${properties.data-source-password}
+    username: ${properties.data-source-username}
+    hikari:
+      minimum-idle: 3
+      maximum-pool-size: 10
+      auto-commit: true
+      idle-timeout: 30000 # 空闲超时时间-30秒
+      pool-name: FasUserHikari
+      max-lifetime: 1800000 # 最大生命周期时长-30分钟
+      connection-timeout: 30000 # 链接超时-30秒
+  config:
+    import: "optional:nacos:fas-auth-config"
+
+grpc:
+  client:
+    fas-user-service:
+      # discover:/// + 服务名 = 会去spring cloud LoadBalancer拿实例
+      address: discovery:///fas-user-service
+      negotiation-type: plaintext
+      enable-keep-alive: true
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.l1akr.fas_user.pojo.dao
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true
+    lazy-loading-enabled: true
+
+properties:
+  server-addr: "@nacos.addr@"
+  namespace-uuid: "@nacos.namespace@"
+  group: "@nacos.group@"
+  username: "@nacos.username@"
+  password: "@nacos.password@"
+  data-source-url: "@datasource.mysql.url@"
+  data-source-password: "@datasource.mysql.password@"
+  data-source-username: "@datasource.mysql.username@"
+
+logging:
+  level:
+    root: info

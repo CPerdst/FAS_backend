@@ -24,6 +24,7 @@
         <module>fas_gateway</module>
         <module>fas_common</module>
         <module>fas_user</module>
+        <module>fas-auth</module>
     </modules>
 
     <dependencyManagement>

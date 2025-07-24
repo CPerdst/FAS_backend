@@ -1,5 +1,6 @@
 package com.l1akr.fas_user.configuration;
 
+import com.alibaba.cloud.nacos.NacosDiscoveryProperties;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
@@ -22,6 +23,13 @@ public class OpenApiConfiguration {
                                 .name("l1Akr")
                                 .email("2539439359@qq.com")
                                 .url("http://github.com/cperdst")));
+    }
+
+    @Bean
+    public NacosDiscoveryProperties nacosDiscoveryProperties() {
+        NacosDiscoveryProperties nacosDiscoveryProperties = new NacosDiscoveryProperties();
+        nacosDiscoveryProperties.getMetadata().put("grpc.port", "9090");
+        return nacosDiscoveryProperties;
     }
 
 }

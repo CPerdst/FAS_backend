@@ -25,9 +25,9 @@ spring:
         password: ${properties.password}
         server-addr: ${properties.server-addr}
   datasource:
-    url: "@datasource.mysql.url@"
-    password: "@datasource.mysql.password@"
-    username: "@datasource.mysql.username@"
+    url: ${properties.data-source-url}
+    password: ${properties.data-source-password}
+    username: ${properties.data-source-username}
     hikari:
       minimum-idle: 3
       maximum-pool-size: 10
@@ -51,6 +51,15 @@ properties:
   group: "@nacos.group@"
   username: "@nacos.username@"
   password: "@nacos.password@"
+  data-source-url: "@datasource.mysql.url@"
+  data-source-password: "@datasource.mysql.password@"
+  data-source-username: "@datasource.mysql.username@"
+
+grpc:
+  server:
+    port: 9090
+    security:
+      enabled: false
 
 logging:
   level:
