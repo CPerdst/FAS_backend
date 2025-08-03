@@ -1,5 +1,9 @@
 package com.l1akr.fas_common.pojo.po;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,13 +14,21 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@TableName("user_base")
 public class UserPO {
 
     /**
      * 用户ID
      * 唯一标识每个用户的主键
      */
+    @TableId(type = IdType.AUTO)
     public Integer id;
+
+    /**
+     * 雪花ID
+     */
+    @TableField
+    public Long snowId;
 
     /**
      * 用户名
@@ -29,6 +41,11 @@ public class UserPO {
      * 用户登录时使用的密码，建议使用加密存储
      */
     public String password;
+
+    /**
+     * 用户真正姓名
+     */
+    public String name;
 
     /**
      * 用户性别

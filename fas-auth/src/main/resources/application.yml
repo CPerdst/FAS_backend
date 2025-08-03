@@ -1,5 +1,6 @@
 server:
-  port: 8153
+  port: ${properties.port}
+  address: ${properties.address}
 
 spring:
   application:
@@ -21,6 +22,15 @@ spring:
         username: ${properties.username}
         password: ${properties.password}
         server-addr: ${properties.server-addr}
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      username: default
+      password: redis_secret_banser
+      database: 0
+      timeout: 10s
+      client-type: jedis
   datasource:
     url: ${properties.data-source-url}
     password: ${properties.data-source-password}
@@ -46,13 +56,15 @@ grpc:
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: com.l1akr.fas_user.pojo.dao
+  type-aliases-package: com.l1akr.fas_common.dao
   configuration:
     map-underscore-to-camel-case: true
     cache-enabled: true
     lazy-loading-enabled: true
 
 properties:
+  address: 0.0.0.0
+  port: 8153
   server-addr: "@nacos.addr@"
   namespace-uuid: "@nacos.namespace@"
   group: "@nacos.group@"
